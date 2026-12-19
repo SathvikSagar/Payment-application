@@ -1,5 +1,7 @@
+
 package com.example.demo.service;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 
@@ -18,55 +20,49 @@ public class JwtService {
 
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(
-                secret.getBytes(StandardCharsets.UTF_8)
+            secret.getBytes(StandardCharsets.UTF_8)
         );
     }
 
     public String generateToken(String email, String role) {
-
         return Jwts.builder()
                 .subject(email)
                 .claim("role", role)
                 .issuedAt(new Date())
                 .expiration(
-                        new Date(System.currentTimeMillis() + 1000 * 60 * 60)
+                    new Date(System.currentTimeMillis() + 1000L * 60 * 60)
                 )
                 .signWith(getSigningKey())
                 .compact();
     }
 
-    public String extractRole(String token) {
-
+    // Parses and verifies signature and expiration.
+    public Claims extractAllClaims(String token) {
         return Jwts.parser()
                 .verifyWith(getSigningKey())
                 .build()
                 .parseSignedClaims(token)
-                .getPayload()
-                .get("role", String.class);
-    }
-
-    public String extractEmail(String token) {
-
-        return Jwts.parser()
-                .verifyWith(getSigningKey())
-                .build()
-                .parseSignedClaims(token)
-                .getPayload()
-                .getSubject();
+                .getPayload();
     }
 
     public boolean isTokenValid(String token) {
-
         try {
-            Jwts.parser()
-                    .verifyWith(getSigningKey())
-                    .build()
-                    .parseSignedClaims(token);
+            Claims claims = extractAllClaims(token);
 
-            return true;
+            return claims.getSubject() != null
+                    && !claims.getSubject().isBlank()
+                    && claims.get("role", String.class) != null;
 
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public String extractEmail(String token) {
+        return extractAllClaims(token).getSubject();
+    }
+
+    public String extractRole(String token) {
+        return extractAllClaims(token).get("role", String.class);
     }
 }

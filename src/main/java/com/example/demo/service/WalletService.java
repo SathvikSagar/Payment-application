@@ -53,9 +53,10 @@ public class WalletService {
 
         return walletRepository.save(wallet);
     }
+    @Transactional(readOnly = true)
     public WalletResponseDTO getWalletBalance(String email) {
 
-        Wallet wallet = walletRepository.findByUserEmailForUpdate(email)
+        Wallet wallet = walletRepository.findByUserEmail(email)
                 .orElseThrow(() ->
                         new RuntimeException("Wallet not found"));
 
@@ -64,10 +65,10 @@ public class WalletService {
 
         return response;
     }
-    @Transactional
+    @Transactional(readOnly = true)
     public WalletResponseDTO deposit(String email, DepositRequestDTO request) {
 
-        Wallet wallet = walletRepository.findByUserEmailForUpdate(email)
+        Wallet wallet = walletRepository.findByUserEmail(email)
                 .orElseThrow(() ->
                         new RuntimeException("Wallet not found"));
 
