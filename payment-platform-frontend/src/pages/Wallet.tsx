@@ -2,8 +2,9 @@
 import { useEffect, useState } from "react";
 import { Wallet as WalletIcon, Plus, ArrowUpRight, X } from "lucide-react";
 import { getWalletBalance, depositMoney } from "../services/walletService";
-
+import { useNavigate } from "react-router-dom";
 export default function Wallet() {
+  const navigate = useNavigate();
   const [balance, setBalance] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -112,12 +113,15 @@ export default function Wallet() {
               Add Money
             </button>
 
-            <button
-              className="flex items-center gap-2 rounded-lg border border-indigo-300 px-5 py-3 font-semibold text-white hover:bg-indigo-500"
-            >
-              <ArrowUpRight size={18} />
-              Send Money
-            </button>
+
+			<button
+			  onClick={() => navigate("/transfers")}
+			  className="flex items-center gap-2 rounded-lg border border-indigo-300 px-5 py-3 font-semibold text-white transition hover:bg-indigo-500"
+			>
+			  <ArrowUpRight size={18} />
+			  Send Money
+			</button>
+
           </div>
         </div>
       )}

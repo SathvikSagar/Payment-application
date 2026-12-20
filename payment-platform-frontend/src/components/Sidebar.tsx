@@ -26,7 +26,7 @@ export default function Sidebar() {
 	  navigate("/login", { replace: true });
 	};
   return (
-    <aside className="flex min-h-screen w-64 flex-col border-r border-slate-200 bg-white p-5">
+    <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col overflow-y-auto border-r border-slate-200 bg-white p-5">
       <div className="mb-10 flex items-center gap-3">
         <div className="rounded-xl bg-blue-600 p-2 text-white">
           <Wallet size={23} />

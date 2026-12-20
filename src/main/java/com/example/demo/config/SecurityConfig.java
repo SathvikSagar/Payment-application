@@ -103,4 +103,14 @@ public class SecurityConfig {
 
         return http.build();
     }
+    @Bean
+    public org.springframework.security.authentication.AuthenticationManager
+    authenticationManager() {
+        return authentication -> {
+            throw new org.springframework.security.authentication
+                .AuthenticationServiceException(
+                    "Username/password authentication is not supported"
+                );
+        };
+    }
 }

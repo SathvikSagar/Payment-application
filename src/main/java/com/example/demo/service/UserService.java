@@ -1,5 +1,7 @@
 package com.example.demo.service;
 import com.example.demo.config.*;
+import com.example.demo.dto.CurrentUserResponseDTO;
+import com.example.demo.entity.User;
 import org.springframework.transaction.annotation.Transactional;
 import com.example.demo.dto.*;
 import com.example.demo.entity.*;
@@ -92,6 +94,22 @@ public class UserService {
         
         
     }
+
+	public CurrentUserResponseDTO getCurrentUser(String email) {
+	
+	    User user = userRepository.findByEmail(email)
+	            .orElseThrow(() ->
+	                    new RuntimeException("User not found"));
+	
+	    return new CurrentUserResponseDTO(
+	            user.getId(),
+	            user.getName(),
+	            user.getEmail(),
+	            user.getPhoneNumber(),
+	            user.getRole()
+	    );
+	}
+
     
     
 }

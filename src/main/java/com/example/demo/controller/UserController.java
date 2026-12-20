@@ -1,6 +1,8 @@
 package com.example.demo.controller;
 
 import com.example.demo.dto.LoginRequestDTO;
+import org.springframework.security.core.Authentication;
+import com.example.demo.dto.CurrentUserResponseDTO;
 import com.example.demo.dto.LoginResponseDTO;
 import com.example.demo.dto.RegisterRequestDTO;
 
@@ -40,8 +42,17 @@ public class UserController {
 
         return ResponseEntity.ok(response);
     }
-    @GetMapping("/me")
-    public String getCurrentUser() {
-        return "Authenticated user";
-    }
+
+	@GetMapping("/me")
+	public ResponseEntity<CurrentUserResponseDTO> getCurrentUser(
+	        Authentication authentication) {
+	
+	    String email = authentication.getName();
+	
+	    CurrentUserResponseDTO response =
+	            userService.getCurrentUser(email);
+	
+	    return ResponseEntity.ok(response);
+	}
+
 }

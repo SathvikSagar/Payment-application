@@ -65,7 +65,7 @@ public class WalletService {
 
         return response;
     }
-    @Transactional(readOnly = true)
+    @Transactional
     public WalletResponseDTO deposit(String email, DepositRequestDTO request) {
 
         Wallet wallet = walletRepository.findByUserEmail(email)
@@ -196,7 +196,7 @@ public class WalletService {
 
     public List<TransactionResponseDTO> getTransactionHistory(String email) {
 
-        Wallet wallet = walletRepository.findByUserEmailForUpdate(email)
+        Wallet wallet = walletRepository.findByUserEmail(email)
                 .orElseThrow(() -> new RuntimeException("Wallet not found"));
 
         Integer userId = wallet.getUser().getId();

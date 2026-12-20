@@ -49,9 +49,14 @@ public class JwtService {
         try {
             Claims claims = extractAllClaims(token);
 
-            return claims.getSubject() != null
-                    && !claims.getSubject().isBlank()
-                    && claims.get("role", String.class) != null;
+            String email = claims.getSubject();
+            String role = claims.get("role", String.class);
+
+            return email != null
+                    && !email.isBlank()
+                    && ("USER".equals(role)
+                        || "RECRUITER".equals(role)
+                        || "ADMIN".equals(role));
 
         } catch (Exception e) {
             return false;
